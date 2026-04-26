@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasa Paspor Surabaya – 2 Hari Jadi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0b1f3a;
+      --navy2: #112847;
+      --gold: #e8a422;
+      --gold-light: #f5c55a;
+      --white: #ffffff;
+      --offwhite: #f4f6f9;
+      --text: #1a2e47;
+      --muted: #5a7394;
+      --green-wa: #25d366;
+      --green-wa-dark: #1da851;
+      --red: #e03e3e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--offwhite);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 60%, #0d2a4a 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 60px 24px 80px;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(232,164,34,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(37,211,102,0.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232,164,34,0.15);
+      border: 1px solid rgba(232,164,34,0.4);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      animation: fadeDown 0.7s ease both 0.1s;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+      animation: fadeDown 0.7s ease both 0.2s;
+    }
+
+    .hero-cta {
+      animation: fadeDown 0.7s ease both 0.3s;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green-wa);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-wa:hover {
+      background: var(--green-wa-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(37,211,102,0.45);
+    }
+
+    .btn-wa svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .hero-trust {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      animation: fadeDown 0.7s ease both 0.4s;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .trust-item .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── PRICING ── */
+    .section {
+      padding: 60px 24px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 36px;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 20px rgba(11,31,58,0.07);
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(11,31,58,0.12);
+    }
+
+    .card.highlight {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #fffbf0 0%, #fff 100%);
+    }
+
+    .card-ribbon {
+      position: absolute;
+      top: -1px;
+      right: 20px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .card-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .card-badge {
+      background: #eaf7ef;
+      color: #1a7a40;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .card.highlight .card-badge {
+      background: #fff3d6;
+      color: #9a6800;
+    }
+
+    .card-price {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .card-price span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .card-divider {
+      height: 1px;
+      background: #e8edf3;
+      margin: 16px 0;
+    }
+
+    .card-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .card-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .card-features li .icon {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #eaf7ef;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .card.highlight .card-features li .icon {
+      background: #fff3d6;
+    }
+
+    .btn-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--navy);
+      color: #fff;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-card:hover {
+      background: #1a3a5c;
+      transform: translateY(-1px);
+    }
+
+    .card.highlight .btn-card {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .card.highlight .btn-card:hover {
+      background: var(--gold-light);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      background: var(--navy);
+      padding: 60px 24px;
+    }
+
+    .steps-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .steps .section-title { color: var(--white); }
+    .steps .section-sub { color: rgba(255,255,255,0.55); }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .step-list::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: rgba(232,164,34,0.25);
+    }
+
+    .step-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px 0;
+    }
+
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-content h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── FAQ ── */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 12px rgba(11,31,58,0.06);
+      cursor: pointer;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-q .arrow {
+      font-size: 1.1rem;
+      color: var(--gold);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── BOTTOM CTA ── */
+    .bottom-cta {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .bottom-cta h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .bottom-cta p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 20px 24px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--offwhite);
+    }
+
+    /* ── FLOATING WA ── */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      z-index: 999;
+      background: var(--green-wa);
+      color: #fff;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      text-decoration: none;
+      animation: pulse 2.5s infinite;
+    }
+
+    .float-wa svg { width: 28px; height: 28px; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50%       { box-shadow: 0 6px 36px rgba(37,211,102,0.7); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WA BUTTON -->
+<a class="float-wa" href="https://wa.me/6281232866110?text=Halo,%20saya%20ingin%20tanya%20jasa%20paspor%20Surabaya" target="_blank" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.532 5.852L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.366l-.36-.214-3.727.972.993-3.62-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🇮🇩 Surabaya · Cepat & Terpercaya</div>
+  <h1>Paspor Beres,<br><span>Tanpa Ribet.</span></h1>
+  <p>Urus paspor baru & perpanjang paspor di Surabaya. Proses cepat, terpercaya, dan langsung ditangani petugas berpengalaman.</p>
+  <div class="hero-cta">
+    <a class="btn-wa" href="https://wa.me/6281232866110?text=Halo,%20saya%20ingin%20tanya%20jasa%20paspor%20Surabaya" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.532 5.852L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.366l-.36-.214-3.727.972.993-3.62-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+      Konsultasi Gratis via WhatsApp
+    </a>
+  </div>
+  <div class="hero-trust">
+    <div class="trust-item"><div class="dot"></div> Proses Cepat & Aman</div>
+    <div class="trust-item"><div class="dot"></div> Berpengalaman</div>
+    <div class="trust-item"><div class="dot"></div> Harga Transparan</div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <div class="section-label">Pilih Paket</div>
+  <h2 class="section-title">Harga Jelas, Tanpa Biaya Tersembunyi</h2>
+  <p class="section-sub">Pilih durasi paspor & kecepatan proses yang sesuai kebutuhan kamu</p>
+
+  <div class="cards">
+
+    <!-- Card 1: 5 tahun 2 hari -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Paspor Baru / Perpanjang</div>
+          <div class="card-title">5 Tahun · 2 Hari Jadi</div>
+        </div>
+        <div class="card-badge">⏱ 2 Hari</div>
+      </div>
+      <div class="card-price">Rp 2.150.000 <span>/ orang</span></div>
+      <div class="card-divider"></div>
+      <ul class="card-features">
+        <li><div class="icon">✓</div> Masa berlaku 5 tahun</li>
+        <li><div class="icon">✓</div> Proses selesai 2 hari kerja</li>
+        <li><div class="icon">✓</div> Pendampingan dokumen lengkap</li>
+        <li><div class="icon">✓</div> Update progres via WhatsApp</li>
+      </ul>
+      <a class="btn-card" href="https://wa.me/6281232866110?text=Halo,%20saya%20mau%20pesan%20paspor%205%20tahun%202%20hari%20jadi" target="_blank">
+        Pesan Sekarang
+      </a>
+    </div>
+
+    <!-- Card 2: 10 tahun 2 hari -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Paspor Baru / Perpanjang</div>
+          <div class="card-title">10 Tahun · 2 Hari Jadi</div>
+        </div>
+        <div class="card-badge">⏱ 2 Hari</div>
+      </div>
+      <div class="card-price">Rp 2.400.000 <span>/ orang</span></div>
+      <div class="card-divider"></div>
+      <ul class="card-features">
+        <li><div class="icon">✓</div> Masa berlaku 10 tahun</li>
+        <li><div class="icon">✓</div> Proses selesai 2 hari kerja</li>
+        <li><div class="icon">✓</div> Pendampingan dokumen lengkap</li>
+        <li><div class="icon">✓</div> Update progres via WhatsApp</li>
+      </ul>
+      <a class="btn-card" href="https://wa.me/6281232866110?text=Halo,%20saya%20mau%20pesan%20paspor%2010%20tahun%202%20hari%20jadi" target="_blank">
+        Pesan Sekarang
+      </a>
+    </div>
+
+    <!-- Card 3: 1 hari HIGHLIGHT -->
+    <div class="card highlight">
+      <div class="card-ribbon">⚡ PALING CEPAT</div>
+      <div class="card-top">
+        <div>
+          <div class="card-name">Percepatan Kilat</div>
+          <div class="card-title">1 Hari Jadi!</div>
+        </div>
+        <div class="card-badge">🔥 Super Express</div>
+      </div>
+      <div class="card-price">+Rp 1.000.000 <span>dari harga paket</span></div>
+      <div class="card-divider"></div>
+      <ul class="card-features">
+        <li><div class="icon">⚡</div> Selesai dalam 1 hari kerja</li>
+        <li><div class="icon">⚡</div> Cocok untuk kebutuhan mendesak</li>
+        <li><div class="icon">⚡</div> Prioritas antrian</li>
+        <li><div class="icon">⚡</div> Bisa pilih paspor 5 atau 10 tahun</li>
+      </ul>
+      <a class="btn-card" href="https://wa.me/6281232866110?text=Halo,%20saya%20mau%20paspor%20EXPRESS%201%20hari%20jadi" target="_blank">
+        ⚡ Minta Percepatan Sekarang
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps">
+  <div class="steps-inner">
+    <div class="section-label" style="color:var(--gold-light)">Cara Kerja</div>
+    <h2 class="section-title">Prosesnya Simpel Banget</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.5);margin-bottom:32px">Cukup 4 langkah, paspor kamu beres</p>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Chat WhatsApp Kami</h3>
+          <p>Hubungi kami via WA, ceritakan kebutuhan kamu — paspor baru, perpanjang, atau express.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Siapkan Dokumen</h3>
+          <p>Kami bantu kasih tau dokumen apa saja yang perlu disiapkan. Mudah dan jelas.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Serahkan & Kami Proses</h3>
+          <p>Dokumen diserahkan, kami langsung proses sesuai ketentuan imigrasi Surabaya.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Paspor Siap Diterima</h3>
+          <p>1–2 hari kerja, paspor kamu sudah jadi dan siap diambil atau diantar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title">Pertanyaan Umum</h2>
+  <p class="section-sub">Yang sering ditanyakan calon klien kami</p>
+  <div class="faq-list">
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Apakah layanan ini aman? <span class="arrow">▾</span></div>
+      <div class="faq-a">Ya, kami membantu proses pengurusan paspor sesuai prosedur imigrasi yang berlaku.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Dokumen apa saja yang perlu disiapkan? <span class="arrow">▾</span></div>
+      <div class="faq-a">Biasanya KTP, KK, akta lahir/ijazah, dan paspor lama (jika perpanjang). Tim kami akan bantu konfirmasi lengkapnya saat kamu chat.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Berapa lama proses 1 hari jadi? <span class="arrow">▾</span></div>
+      <div class="faq-a">Proses percepatan 1 hari kerja dimulai dari dokumen lengkap diterima. Tambahan biaya Rp 1.000.000 dari harga paket yang dipilih.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Apakah bisa untuk anak-anak? <span class="arrow">▾</span></div>
+      <div class="faq-a">Bisa! Untuk paspor anak ada persyaratan tambahan. Hubungi kami via WhatsApp untuk informasi lengkapnya.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Bagaimana cara bayarnya? <span class="arrow">▾</span></div>
+      <div class="faq-a">Pembayaran bisa via transfer bank atau tunai. Detail akan diinformasikan saat konfirmasi order.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <h2>Siap Urus Paspor Kamu?</h2>
+  <p>Chat sekarang, gratis konsultasi. Kami siap bantu proses paspor kamu hari ini.</p>
+  <a class="btn-wa" href="https://wa.me/6281232866110?text=Halo,%20saya%20ingin%20tanya%20jasa%20paspor%20Surabaya" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.532 5.852L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.366l-.36-.214-3.727.972.993-3.62-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+    Chat WhatsApp Sekarang
+  </a>
+</section>
+
+<footer>
+  © 2026 Jasa Paspor Surabaya · Layanan Bantuan Pengurusan Paspor
+</footer>
+
+</body>
+</html>
